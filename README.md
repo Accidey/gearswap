@@ -1,4 +1,4 @@
-# Gear Swap · Minecraft 1.20.1 (Forge)
+# Gear Swap - Minecraft 1.20.1 (Forge)
 
 Minecraft 装备预设模组：为每名玩家保存 3 套装备预设（主手、副手、头盔、胸甲、护腿、靴子），
 用背包界面的按钮打开预设面板，或按住组合键（默认 `R`）再按 `1 / 2 / 3` 在战斗中整体换装。
@@ -9,7 +9,7 @@ loadout in combat.
 
 - Minecraft: `1.20.1`
 - Loader: `Forge`
-- Version: `1.1.0-1.20.1-Forge`
+- Version: `1.2.0-1.20.1-Forge`
 
 ## 构建 / Building
 
@@ -23,6 +23,10 @@ The jar is written to `build/libs/`.
 
 Client config lives in `config/gearswap-client.toml`. `buttonPosition` accepts
 `LEFT` / `TOP_LEFT` / `TOP_CENTER` / `TOP_RIGHT` / `RIGHT` and is applied without restarting.
+
+## 更新日志 / Changelog
+
+See [CHANGELOG.md](CHANGELOG.md).
 
 ## 许可 / License
 

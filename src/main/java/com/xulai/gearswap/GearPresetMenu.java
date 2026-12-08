@@ -1,5 +1,6 @@
 package com.xulai.gearswap;
 
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -86,6 +87,48 @@ public class GearPresetMenu extends AbstractContainerMenu {
         return super.moveItemStackTo(stack, startIndex, endIndex, reverseDirection);
     }
 
+    private boolean moveIntoPresets(ItemStack stack) {
+        if (stack.isEmpty()) {
+            return false;
+        }
+        EquipmentSlot equipment = this.owner.getEquipmentSlotForItem(stack);
+        int armorBodySlot = armorBodySlotFor(equipment);
+        if (armorBodySlot >= 0 && this.moveIntoBodySlot(stack, armorBodySlot)) {
+            return true;
+        }
+        if (equipment == EquipmentSlot.OFFHAND
+                && this.moveIntoBodySlot(stack, GearPresetData.SLOT_OFFHAND)) {
+            return true;
+        }
+        if (this.moveIntoBodySlot(stack, GearPresetData.SLOT_WEAPON)) {
+            return true;
+        }
+        return this.moveIntoBodySlot(stack, GearPresetData.SLOT_OFFHAND);
+    }
+
+    private boolean moveIntoBodySlot(ItemStack stack, int bodySlot) {
+        for (int preset = 0; preset < GearPresetData.PRESET_COUNT; preset++) {
+            int index = GearPresetData.index(preset, bodySlot);
+            Slot slot = this.getSlot(index);
+            if (slot == null || !slot.mayPlace(stack)) {
+                continue;
+            }
+            if (this.moveItemStackTo(stack, index, index + 1, false)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private int armorBodySlotFor(EquipmentSlot equipment) {
+        for (int i = 0; i < GearSlots.ARMOR.length; i++) {
+            if (GearSlots.ARMOR[i] == equipment) {
+                return GearPresetData.SLOT_ARMOR_START + i;
+            }
+        }
+        return -1;
+    }
+
     public int getActivePreset() {
         return this.activeSlot.get();
     }
@@ -106,7 +149,7 @@ public class GearPresetMenu extends AbstractContainerMenu {
                     return ItemStack.EMPTY;
                 }
             } else {
-                if (!this.moveItemStackTo(stack, 0, PRESET_SLOTS, false)) {
+                if (!this.moveIntoPresets(stack)) {
                     return ItemStack.EMPTY;
                 }
             }
